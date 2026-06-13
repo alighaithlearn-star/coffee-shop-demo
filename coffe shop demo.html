@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DÉLICES — Coffee & Pâtisserie · Lebanon</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --green-deep:  #1B3A2D;
+      --green-mid:   #2A5940;
+      --green-light: #3D7A5A;
+      --gold:        #C9A84C;
+      --gold-light:  #E2C97E;
+      --cream:       #F5F0E8;
+      --warm-white:  #FDFAF4;
+      --charcoal:    #2C2C2C;
+      --text-muted:  #7A7065;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family:'Lato',sans-serif; font-weight:300; background:var(--warm-white); color:var(--charcoal); overflow-x:hidden; }
+
+    /* ── NAV ── */
+    nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:1.2rem 3rem; background:rgba(27,58,45,0.92); backdrop-filter:blur(8px); border-bottom:1px solid rgba(201,168,76,0.25); }
+    .nav-logo { font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:500; letter-spacing:0.25em; color:var(--gold); text-decoration:none; }
+    .nav-links { display:flex; gap:2.5rem; list-style:none; }
+    .nav-links a { font-weight:300; font-size:0.75rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--cream); text-decoration:none; transition:color .3s; }
+    .nav-links a:hover { color:var(--gold-light); }
+
+    /* ── HERO ── */
+    .hero { position:relative; height:100vh; min-height:700px; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; background:var(--green-deep); }
+    .hero::before { content:''; position:absolute; inset:0; background-image: repeating-linear-gradient(118deg,transparent,transparent 60px,rgba(201,168,76,0.04) 60px,rgba(201,168,76,0.04) 61px), repeating-linear-gradient(32deg,transparent,transparent 80px,rgba(255,255,255,0.03) 80px,rgba(255,255,255,0.03) 81px); }
+    .hero::after { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(42,89,64,0.5) 0%,transparent 70%); }
+    .hero-content { position:relative; z-index:2; text-align:center; display:flex; flex-direction:column; align-items:center; gap:1.2rem; }
+    .hero-eyebrow { font-size:0.65rem; font-weight:400; letter-spacing:0.35em; text-transform:uppercase; color:var(--gold); opacity:0.85; }
+    .brand-name { display:flex; align-items:baseline; font-family:'Cormorant Garamond',serif; font-weight:300; font-size:clamp(5rem,14vw,11rem); letter-spacing:0.12em; line-height:1; }
+    .brand-dark { color:var(--green-deep); -webkit-text-stroke:1.5px var(--gold); text-shadow:0 0 40px rgba(201,168,76,0.15); }
+    .brand-light { color:var(--gold-light); text-shadow:0 2px 40px rgba(201,168,76,0.3); }
+    .hero-tagline { font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:300; font-size:clamp(1rem,2.5vw,1.45rem); color:rgba(245,240,232,0.75); letter-spacing:0.08em; margin-top:0.4rem; }
+    .hero-divider { width:60px; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:0.5rem auto; }
+    .hero-location { font-size:0.7rem; letter-spacing:0.25em; text-transform:uppercase; color:rgba(245,240,232,0.45); margin-top:0.2rem; }
+    .hero-cta { margin-top:1.8rem; display:inline-block; padding:0.85rem 2.8rem; border:1px solid rgba(201,168,76,0.6); color:var(--gold-light); font-size:0.72rem; font-weight:400; letter-spacing:0.22em; text-transform:uppercase; text-decoration:none; transition:background .35s,color .35s,border-color .35s; }
+    .hero-cta:hover { background:var(--gold); color:var(--green-deep); border-color:var(--gold); }
+    .scroll-hint { position:absolute; bottom:2.2rem; left:50%; transform:translateX(-50%); z-index:2; display:flex; flex-direction:column; align-items:center; gap:0.5rem; opacity:0.4; animation:fadeUpDown 2.5s ease-in-out infinite; }
+    .scroll-hint span { font-size:0.6rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--cream); }
+    .scroll-hint svg { color:var(--gold); }
+    @keyframes fadeUpDown { 0%,100%{transform:translateX(-50%) translateY(0);opacity:0.4} 50%{transform:translateX(-50%) translateY(6px);opacity:0.7} }
+
+    /* ── SECTIONS ── */
+    section { padding:7rem 2rem; }
+    .section-inner { max-width:1080px; margin:0 auto; }
+    .section-eyebrow { font-size:0.65rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); margin-bottom:1rem; }
+    .section-title { font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(2.2rem,5vw,3.6rem); line-height:1.15; color:var(--green-deep); margin-bottom:1.5rem; }
+    .section-title em { font-style:italic; color:var(--green-light); }
+    .gold-rule { width:50px; height:1px; background:var(--gold); margin-bottom:2rem; }
+
+    /* ── ABOUT ── */
+    #about { background:var(--cream); }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+    .about-text p { font-size:1.05rem; line-height:1.85; color:#4a4540; margin-bottom:1.2rem; }
+    .about-visual { position:relative; height:420px; }
+    .about-visual-box { width:100%; height:100%; background:var(--green-deep); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    .about-visual-box svg { width:220px; height:220px; opacity:0.9; }
+    .about-accent { position:absolute; bottom:-18px; right:-18px; width:120px; height:120px; background:var(--gold); opacity:0.2; z-index:-1; }
+
+    /* ── MENU ── */
+    #menu { background:var(--warm-white); }
+    .menu-header { text-align:center; margin-bottom:4rem; }
+    .menu-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:rgba(27,58,45,0.08); }
+    .menu-category { background:var(--warm-white); padding:2.5rem 2rem; transition:background .3s; }
+    .menu-category:hover { background:#f0ebe0; }
+    .menu-cat-icon { font-size:2rem; margin-bottom:1rem; display:block; }
+    .menu-cat-title { font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:500; color:var(--green-deep); margin-bottom:1.2rem; padding-bottom:0.8rem; border-bottom:1px solid rgba(201,168,76,0.4); }
+    .menu-items { list-style:none; }
+    .menu-items li { display:flex; justify-content:space-between; align-items:baseline; font-size:0.9rem; color:#5a5450; padding:0.45rem 0; border-bottom:1px dotted rgba(0,0,0,0.07); gap:1rem; }
+    .menu-items li:last-child { border-bottom:none; }
+    .item-name { font-weight:400; color:var(--charcoal); }
+    .item-note { font-style:italic; font-size:0.78rem; color:var(--text-muted); display:block; }
+    .item-price { color:var(--gold); font-weight:400; white-space:nowrap; font-size:0.85rem; letter-spacing:0.03em; }
+
+    /* ── HOURS ── */
+    #hours { background:var(--green-deep); color:var(--cream); }
+    #hours .section-title { color:var(--gold-light); }
+    #hours .section-eyebrow { color:rgba(201,168,76,0.7); }
+    .hours-grid { display:grid; grid-template-columns:1fr 1fr; gap:3rem; margin-top:2rem; }
+    .hours-block { border-left:1px solid rgba(201,168,76,0.3); padding-left:2rem; }
+    .hours-block h3 { font-family:'Cormorant Garamond',serif; font-size:1.35rem; font-weight:400; color:var(--gold-light); margin-bottom:0.8rem; }
+    .hours-block p { font-size:0.95rem; line-height:2; color:rgba(245,240,232,0.75); }
+    .hours-block .closed { color:rgba(245,240,232,0.35); font-style:italic; }
+    .hours-note { margin-top:3rem; padding:1.5rem 2rem; border:1px solid rgba(201,168,76,0.25); font-size:0.85rem; color:rgba(245,240,232,0.55); font-style:italic; text-align:center; letter-spacing:0.05em; }
+
+    /* ── VISIT ── */
+    #visit { background:var(--cream); text-align:center; }
+    #visit .section-inner { max-width:680px; }
+    .visit-copy { font-size:1.05rem; line-height:1.85; color:#4a4540; margin-bottom:2.5rem; }
+    .visit-tags { display:flex; flex-wrap:wrap; gap:0.75rem; justify-content:center; margin-bottom:3rem; }
+    .visit-tag { padding:0.45rem 1.2rem; border:1px solid rgba(27,58,45,0.25); font-size:0.7rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--green-mid); }
+
+    /* ── FOOTER ── */
+    footer { background:#0f2018; color:rgba(245,240,232,0.4); padding:3rem 2rem; text-align:center; }
+    .footer-logo { font-family:'Cormorant Garamond',serif; font-size:2rem; letter-spacing:0.25em; margin-bottom:0.5rem; cursor:default; user-select:none; }
+    .footer-logo .brand-dark { color:#0f2018; -webkit-text-stroke:1px var(--gold); }
+    .footer-logo .brand-light { color:var(--gold); }
+    footer p { font-size:0.72rem; letter-spacing:0.1em; line-height:2; }
+
+    /* ── REVEAL ── */
+    .reveal { opacity:0; transform:translateY(28px); transition:opacity .75s ease,transform .75s ease; }
+    .reveal.visible { opacity:1; transform:none; }
+
+    /* ── ADMIN OVERLAY ── */
+    #admin-overlay {
+      display:none; position:fixed; inset:0; z-index:9999;
+      background:rgba(10,20,14,0.97); overflow-y:auto; padding:2rem;
+    }
+    #admin-overlay.open { display:block; }
+
+    .admin-wrap { max-width:900px; margin:0 auto; }
+
+    .admin-topbar {
+      display:flex; align-items:center; justify-content:space-between;
+      padding-bottom:1.5rem; border-bottom:1px solid rgba(201,168,76,0.25);
+      margin-bottom:2rem;
+    }
+    .admin-topbar h1 {
+      font-family:'Cormorant Garamond',serif; font-weight:400;
+      font-size:2rem; color:var(--gold-light); letter-spacing:0.15em;
+    }
+    .admin-topbar h1 span { color:var(--green-light); font-size:0.9rem; font-family:'Lato',sans-serif; display:block; letter-spacing:0.1em; margin-top:2px; }
+    .btn-close-admin {
+      background:none; border:1px solid rgba(201,168,76,0.4); color:var(--gold);
+      padding:0.5rem 1.2rem; font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase;
+      cursor:pointer; transition:background .25s,color .25s;
+    }
+    .btn-close-admin:hover { background:var(--gold); color:var(--green-deep); }
+
+    /* Category blocks */
+    .admin-category {
+      background:rgba(27,58,45,0.35); border:1px solid rgba(201,168,76,0.15);
+      border-radius:4px; margin-bottom:1.5rem; overflow:hidden;
+    }
+    .admin-cat-header {
+      display:flex; align-items:center; gap:1rem;
+      padding:1rem 1.2rem; background:rgba(27,58,45,0.6);
+      border-bottom:1px solid rgba(201,168,76,0.15);
+    }
+    .admin-cat-header input[type="text"] {
+      flex:1; background:transparent; border:none; border-bottom:1px solid rgba(201,168,76,0.3);
+      color:var(--gold-light); font-family:'Cormorant Garamond',serif; font-size:1.2rem;
+      font-weight:400; padding:0.2rem 0.4rem; outline:none; letter-spacing:0.05em;
+    }
+    .admin-cat-header input[type="text"]:focus { border-bottom-color:var(--gold); }
+    .emoji-input { width:3.5rem !important; text-align:center; font-size:1.4rem !important; border-bottom:1px solid rgba(201,168,76,0.2) !important; }
+
+    .admin-items-list { padding:0.8rem 1.2rem; }
+
+    .admin-item-row {
+      display:grid; grid-template-columns:1fr 1fr 5.5rem 2.5rem;
+      gap:0.7rem; align-items:center; padding:0.55rem 0;
+      border-bottom:1px solid rgba(255,255,255,0.05);
+    }
+    .admin-item-row:last-child { border-bottom:none; }
+
+    .admin-item-row input {
+      background:rgba(255,255,255,0.05); border:none;
+      border-bottom:1px solid rgba(201,168,76,0.2); color:var(--cream);
+      font-family:'Lato',sans-serif; font-size:0.85rem; font-weight:300;
+      padding:0.35rem 0.5rem; outline:none; width:100%; border-radius:0;
+      transition:border-color .2s;
+    }
+    .admin-item-row input:focus { border-bottom-color:var(--gold); background:rgba(201,168,76,0.05); }
+    .admin-item-row input.price-input { text-align:right; font-weight:400; color:var(--gold-light); }
+
+    .note-input { font-style:italic; color:rgba(245,240,232,0.6) !important; font-size:0.78rem !important; }
+
+    .btn-del-item {
+      background:none; border:1px solid rgba(220,80,80,0.3); color:rgba(220,80,80,0.7);
+      width:2rem; height:2rem; border-radius:50%; font-size:1rem; line-height:1;
+      cursor:pointer; transition:background .2s,color .2s; display:flex; align-items:center; justify-content:center;
+    }
+    .btn-del-item:hover { background:rgba(220,80,80,0.2); color:#e05050; border-color:#e05050; }
+
+    /* Add item row */
+    .admin-add-item {
+      display:grid; grid-template-columns:1fr 1fr 5.5rem auto;
+      gap:0.7rem; align-items:center; padding:0.7rem 1.2rem;
+      background:rgba(61,122,90,0.08); border-top:1px solid rgba(201,168,76,0.1);
+    }
+    .admin-add-item input { background:rgba(255,255,255,0.04); border:none; border-bottom:1px dashed rgba(201,168,76,0.25); color:var(--cream); font-family:'Lato',sans-serif; font-size:0.82rem; padding:0.3rem 0.5rem; outline:none; width:100%; }
+    .admin-add-item input:focus { border-bottom-color:var(--gold); }
+    .btn-add-item {
+      background:var(--green-mid); border:none; color:var(--gold-light);
+      padding:0.4rem 0.9rem; font-size:0.75rem; letter-spacing:0.1em;
+      text-transform:uppercase; cursor:pointer; white-space:nowrap;
+      transition:background .2s; border-radius:2px;
+    }
+    .btn-add-item:hover { background:var(--green-light); }
+
+    /* Delete category */
+    .btn-del-cat {
+      background:none; border:1px solid rgba(220,80,80,0.25); color:rgba(220,80,80,0.5);
+      padding:0.3rem 0.7rem; font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase;
+      cursor:pointer; transition:all .2s; border-radius:2px;
+    }
+    .btn-del-cat:hover { background:rgba(220,80,80,0.15); color:#e05050; border-color:#e05050; }
+
+    /* Add category */
+    .admin-new-cat {
+      background:rgba(27,58,45,0.2); border:1px dashed rgba(201,168,76,0.2);
+      border-radius:4px; padding:1.2rem; margin-bottom:1.5rem;
+      display:flex; gap:0.8rem; align-items:center; flex-wrap:wrap;
+    }
+    .admin-new-cat input { background:rgba(255,255,255,0.05); border:none; border-bottom:1px dashed rgba(201,168,76,0.3); color:var(--cream); font-family:'Lato',sans-serif; font-size:0.85rem; padding:0.35rem 0.5rem; outline:none; }
+    .admin-new-cat input:focus { border-bottom-color:var(--gold); }
+    .admin-new-cat label { color:rgba(245,240,232,0.5); font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; }
+    .btn-add-cat {
+      background:var(--gold); border:none; color:var(--green-deep);
+      padding:0.5rem 1.4rem; font-size:0.75rem; letter-spacing:0.12em;
+      text-transform:uppercase; cursor:pointer; font-weight:400; transition:background .2s;
+    }
+    .btn-add-cat:hover { background:var(--gold-light); }
+
+    /* Save bar */
+    .admin-save-bar {
+      position:sticky; bottom:0; left:0; right:0;
+      background:rgba(10,20,14,0.97); border-top:1px solid rgba(201,168,76,0.2);
+      padding:1rem 0; display:flex; align-items:center; justify-content:space-between; gap:1rem;
+      margin-top:2rem;
+    }
+    .save-status { font-size:0.8rem; color:rgba(245,240,232,0.4); font-style:italic; letter-spacing:0.05em; }
+    .save-status.ok { color:#6dbf8a; }
+    .btn-save {
+      background:var(--gold); border:none; color:var(--green-deep);
+      padding:0.75rem 3rem; font-size:0.8rem; font-weight:400; letter-spacing:0.2em;
+      text-transform:uppercase; cursor:pointer; transition:background .2s; font-family:'Lato',sans-serif;
+    }
+    .btn-save:hover { background:var(--gold-light); }
+
+    /* ── LOGIN SCREEN ── */
+    #admin-login {
+      display:none; position:fixed; inset:0; z-index:10000;
+      background:rgba(10,20,14,0.98);
+      align-items:center; justify-content:center;
+      flex-direction:column; gap:1.5rem;
+    }
+    #admin-login.open { display:flex; }
+    #admin-login h2 { font-family:'Cormorant Garamond',serif; color:var(--gold-light); font-size:2rem; font-weight:400; letter-spacing:0.2em; }
+    #admin-login p { color:rgba(245,240,232,0.4); font-size:0.8rem; letter-spacing:0.1em; }
+    .login-box { display:flex; flex-direction:column; gap:1rem; width:280px; }
+    .login-box input[type="password"] {
+      background:rgba(27,58,45,0.5); border:1px solid rgba(201,168,76,0.3);
+      color:var(--cream); padding:0.8rem 1rem; font-size:0.9rem; outline:none;
+      letter-spacing:0.1em; text-align:center; font-family:'Lato',sans-serif;
+      transition:border-color .2s;
+    }
+    .login-box input[type="password"]:focus { border-color:var(--gold); }
+    .btn-login {
+      background:var(--gold); border:none; color:var(--green-deep);
+      padding:0.75rem; font-size:0.78rem; letter-spacing:0.2em; text-transform:uppercase;
+      cursor:pointer; font-family:'Lato',sans-serif; font-weight:400; transition:background .2s;
+    }
+    .btn-login:hover { background:var(--gold-light); }
+    .login-error { color:#e05050; font-size:0.78rem; text-align:center; letter-spacing:0.05em; min-height:1.2em; }
+    .btn-cancel-login { background:none; border:none; color:rgba(245,240,232,0.3); font-size:0.72rem; letter-spacing:0.1em; cursor:pointer; text-transform:uppercase; }
+    .btn-cancel-login:hover { color:rgba(245,240,232,0.6); }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:768px){
+      nav{padding:1rem 1.5rem;}
+      .nav-links{display:none;}
+      .about-grid{grid-template-columns:1fr;gap:2.5rem;}
+      .about-visual{height:280px;}
+      .menu-grid{grid-template-columns:1fr;}
+      .hours-grid{grid-template-columns:1fr;gap:2rem;}
+      section{padding:5rem 1.5rem;}
+      .admin-item-row{grid-template-columns:1fr 5rem 2rem;}
+      .note-col{display:none;}
+      .admin-add-item{grid-template-columns:1fr 5rem auto;}
+      .add-note-col{display:none;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     ADMIN LOGIN SCREEN
+══════════════════════════════════════════ -->
+<div id="admin-login">
+  <h2>DÉLICES</h2>
+  <p>Admin Access</p>
+  <div class="login-box">
+    <input type="password" id="admin-pw-input" placeholder="Enter password" autocomplete="off" />
+    <button class="btn-login" onclick="attemptLogin()">Enter</button>
+    <p class="login-error" id="login-error"></p>
+    <button class="btn-cancel-login" onclick="closeLogin()">Cancel</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ADMIN PANEL OVERLAY
+══════════════════════════════════════════ -->
+<div id="admin-overlay">
+  <div class="admin-wrap">
+    <div class="admin-topbar">
+      <h1>Admin Panel <span>Menu Manager — DÉLICES</span></h1>
+      <button class="btn-close-admin" onclick="closeAdmin()">✕ Close</button>
+    </div>
+
+    <!-- New Category -->
+    <div class="admin-new-cat">
+      <label>New Category:</label>
+      <input type="text" id="new-cat-emoji" placeholder="🍵" style="width:3.5rem;text-align:center;" />
+      <input type="text" id="new-cat-name" placeholder="Category name" style="width:200px;" />
+      <button class="btn-add-cat" onclick="addCategory()">+ Add Category</button>
+    </div>
+
+    <!-- Dynamic category list -->
+    <div id="admin-categories"></div>
+
+    <div class="admin-save-bar">
+      <span class="save-status" id="save-status">Unsaved changes will be lost on close.</span>
+      <button class="btn-save" onclick="saveMenu()">Save & Publish</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MAIN SITE
+══════════════════════════════════════════ -->
+<nav>
+  <a href="#" class="nav-logo">DÉLICES</a>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#hours">Hours</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Fine Coffee &amp; Pâtisserie · Lebanon</p>
+    <div class="brand-name">
+      <span class="brand-dark">DÉL</span><span class="brand-light">ICES</span>
+    </div>
+    <div class="hero-divider"></div>
+    <p class="hero-tagline">Un art de vivre — Una passione italiana</p>
+    <p class="hero-location">Proudly Lebanese · Est. 2025</p>
+    <a href="#menu" class="hero-cta">Discover the Menu</a>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M8 3v10M3 9l5 5 5-5"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p class="section-eyebrow">Our Story</p>
+        <h2 class="section-title">Where French <em>élégance</em> meets Italian <em>passione</em></h2>
+        <div class="gold-rule"></div>
+        <p>Born in the heart of Lebanon, DÉLICES is a sanctuary for those who believe that a morning croissant or an afternoon espresso is never just a ritual — it is a small luxury worth savouring.</p>
+        <p>We draw inspiration from the unhurried breakfast tables of Paris and the fragrant cafés of Milan, bringing that same warmth, precision, and craft to every cup, every flake of pastry, every deliberate moment.</p>
+        <p>Freshly baked each day. Brewed with intention. Served with joy.</p>
+      </div>
+      <div class="about-visual reveal">
+        <div class="about-visual-box">
+          <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M60 90 Q60 150 100 155 Q140 150 140 90 Z" fill="none" stroke="#C9A84C" stroke-width="1.5"/>
+            <ellipse cx="100" cy="158" rx="55" ry="10" fill="none" stroke="#C9A84C" stroke-width="1.2"/>
+            <path d="M140 105 Q165 105 165 125 Q165 145 140 145" fill="none" stroke="#C9A84C" stroke-width="1.5"/>
+            <path d="M85 78 Q82 68 85 58 Q88 48 85 38" stroke="rgba(201,168,76,0.55)" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M100 74 Q97 62 100 50 Q103 38 100 26" stroke="rgba(201,168,76,0.45)" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M115 78 Q112 68 115 58 Q118 48 115 38" stroke="rgba(201,168,76,0.55)" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M42 100 Q20 80 30 55 Q55 68 42 100Z" fill="rgba(61,122,90,0.5)" stroke="#3D7A5A" stroke-width="1"/>
+            <line x1="42" y1="100" x2="30" y2="55" stroke="#3D7A5A" stroke-width="0.8" opacity="0.7"/>
+            <path d="M158 100 Q180 80 170 55 Q145 68 158 100Z" fill="rgba(61,122,90,0.5)" stroke="#3D7A5A" stroke-width="1"/>
+            <line x1="158" y1="100" x2="170" y2="55" stroke="#3D7A5A" stroke-width="0.8" opacity="0.7"/>
+            <ellipse cx="100" cy="92" rx="34" ry="8" fill="rgba(201,168,76,0.12)" stroke="rgba(201,168,76,0.4)" stroke-width="0.8"/>
+            <path d="M90 92 Q95 89 100 92 Q105 95 110 92" stroke="rgba(201,168,76,0.6)" stroke-width="0.9" stroke-linecap="round" fill="none"/>
+            <circle cx="100" cy="100" r="92" stroke="rgba(201,168,76,0.15)" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="about-accent"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU — rendered by JS -->
+<section id="menu">
+  <div class="section-inner">
+    <div class="menu-header reveal">
+      <p class="section-eyebrow">What We Offer</p>
+      <h2 class="section-title">The Menu</h2>
+      <div class="gold-rule" style="margin:0.5rem auto 0;"></div>
+    </div>
+    <div class="menu-grid" id="menu-grid"></div>
+    <p style="text-align:center;margin-top:1.8rem;font-size:0.8rem;color:var(--text-muted);font-style:italic;">
+      Menu &amp; prices subject to seasonal updates. Kindly ask our team for allergen information.
+    </p>
+  </div>
+</section>
+
+<!-- HOURS -->
+<section id="hours">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-eyebrow">Find Us</p>
+      <h2 class="section-title">Opening Hours</h2>
+      <div class="gold-rule"></div>
+    </div>
+    <div class="hours-grid">
+      <div class="hours-block reveal">
+        <h3>Tuesday – Sunday</h3>
+        <p>Morning session<br><strong style="color:#E2C97E;font-weight:400;">8:30 AM – 1:00 PM</strong><br><br>Evening session<br><strong style="color:#E2C97E;font-weight:400;">5:00 PM – 10:00 PM</strong></p>
+      </div>
+      <div class="hours-block reveal">
+        <h3>Monday</h3>
+        <p class="closed">Closed — we rest so we can<br>serve you at our very best.</p>
+      </div>
+    </div>
+    <div class="hours-note reveal">We are a brand-new store — follow us on social media for updates, specials, and seasonal surprises.</div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit">
+  <div class="section-inner reveal">
+    <p class="section-eyebrow">Come In</p>
+    <h2 class="section-title">A Place to <em>Pause</em></h2>
+    <div class="gold-rule" style="margin:0 auto 1.5rem;"></div>
+    <p class="visit-copy">DÉLICES is more than a café — it is a pause in your day. Whether you stop in for a quick espresso on your way to work or settle in for an evening pastry and conversation, you are always welcome here.</p>
+    <div class="visit-tags">
+      <span class="visit-tag">Freshly Baked Daily</span>
+      <span class="visit-tag">Specialty Coffee</span>
+      <span class="visit-tag">Cosy Atmosphere</span>
+      <span class="visit-tag">Takeaway Available</span>
+      <span class="visit-tag">Made in Lebanon</span>
+      <span class="visit-tag">Italian · French Inspired</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER — triple-click logo to open admin -->
+<footer>
+  <div class="footer-logo" id="admin-trigger" title="">
+    <span class="brand-dark">DÉL</span><span class="brand-light">ICES</span>
+  </div>
+  <p>Fine Coffee &amp; Pâtisserie · Lebanon</p>
+  <p style="margin-top:1.2rem;">© 2025 DÉLICES. All rights reserved.</p>
+</footer>
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════ -->
+<script>
+/* ─────────────────────────────────────────────
+   MENU STATE
+   Each category: { id, icon, title, items[] }
+   Each item:     { id, name, note, price }
+───────────────────────────────────────────── */
+let menuData = [
+  {
+    id: 'cat-1', icon: '☕', title: 'Coffee & Drinks',
+    items: [
+      { id: 'i-1',  name: 'Espresso',     note: 'Single origin, Italian roast', price: '$2.5' },
+      { id: 'i-2',  name: 'Cappuccino',   note: 'Velvety microfoam',            price: '$4'   },
+      { id: 'i-3',  name: 'Café au Lait', note: 'French press & warm milk',     price: '$3.5' },
+      { id: 'i-4',  name: 'Matcha Latte', note: 'Ceremonial grade',             price: '$5'   },
+      { id: 'i-5',  name: 'Cold Brew',    note: '18-hour steep',                price: '$4.5' },
+      { id: 'i-6',  name: 'Fresh Juices', note: 'Seasonal & pressed daily',     price: '$4'   },
+    ]
+  },
+  {
+    id: 'cat-2', icon: '🥐', title: 'Viennoiseries',
+    items: [
+      { id: 'i-7',  name: 'Croissant',       note: 'Pure butter, baked at dawn',     price: '$2.5' },
+      { id: 'i-8',  name: 'Pain au Chocolat',note: 'Dark Valrhona chocolate',         price: '$3'   },
+      { id: 'i-9',  name: 'Almond Croissant',note: 'Frangipane & flaked almonds',    price: '$3.5' },
+      { id: 'i-10', name: 'Brioche',          note: 'Lightly toasted, with butter',   price: '$3'   },
+      { id: 'i-11', name: 'Cinnamon Roll',    note: 'Glazed, warm from the oven',     price: '$3.5' },
+      { id: 'i-12', name: 'Danish Pastry',    note: 'Seasonal fruit, daily',          price: '$3.5' },
+    ]
+  },
+  {
+    id: 'cat-3', icon: '🍰', title: 'Pâtisserie & More',
+    items: [
+      { id: 'i-13', name: 'Tarte au Citron',  note: 'Lemon curd & meringue',       price: '$5'   },
+      { id: 'i-14', name: 'Tiramisu',          note: 'Classic Italian, in a jar',   price: '$5.5' },
+      { id: 'i-15', name: 'Cannoli Siciliani', note: 'Ricotta, pistachio, orange',  price: '$4'   },
+      { id: 'i-16', name: 'Éclair au Café',    note: 'Choux & coffee cream',        price: '$4'   },
+      { id: 'i-17', name: 'Sandwiches',        note: 'Croque monsieur & specials',  price: '$6+' },
+      { id: 'i-18', name: 'Salads',            note: 'Fresh & seasonal',            price: '$7+' },
+    ]
+  }
+];
+
+/* ─── ID generator ─── */
+let _uid = 100;
+const uid = () => 'x-' + (++_uid);
+
+/* ─────────────────────────────────────────────
+   RENDER LIVE MENU
+───────────────────────────────────────────── */
+function renderMenu() {
+  const grid = document.getElementById('menu-grid');
+  grid.innerHTML = '';
+  menuData.forEach(cat => {
+    const col = document.createElement('div');
+    col.className = 'menu-category reveal';
+    col.innerHTML = `
+      <span class="menu-cat-icon">${escHtml(cat.icon)}</span>
+      <h3 class="menu-cat-title">${escHtml(cat.title)}</h3>
+      <ul class="menu-items">
+        ${cat.items.map(item => `
+          <li>
+            <span>
+              <span class="item-name">${escHtml(item.name)}</span>
+              ${item.note ? `<span class="item-note">${escHtml(item.note)}</span>` : ''}
+            </span>
+            <span class="item-price">${escHtml(item.price)}</span>
+          </li>`).join('')}
+      </ul>`;
+    grid.appendChild(col);
+  });
+  // Re-attach reveal observer for new cards
+  document.querySelectorAll('.reveal').forEach(el => {
+    if (!el.classList.contains('visible')) observer.observe(el);
+  });
+}
+
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ─────────────────────────────────────────────
+   RENDER ADMIN PANEL
+───────────────────────────────────────────── */
+function renderAdmin() {
+  const wrap = document.getElementById('admin-categories');
+  wrap.innerHTML = '';
+  menuData.forEach((cat, ci) => {
+    const block = document.createElement('div');
+    block.className = 'admin-category';
+    block.dataset.catId = cat.id;
+
+    // Category header
+    block.innerHTML = `
+      <div class="admin-cat-header">
+        <input class="emoji-input" type="text" value="${escHtml(cat.icon)}"
+          oninput="updateCatField('${cat.id}','icon',this.value)" title="Emoji / icon" />
+        <input type="text" value="${escHtml(cat.title)}"
+          oninput="updateCatField('${cat.id}','title',this.value)" placeholder="Category name" />
+        <button class="btn-del-cat" onclick="deleteCategory('${cat.id}')">Remove Category</button>
+      </div>
+      <div class="admin-items-list" id="items-${cat.id}"></div>
+      <div class="admin-add-item">
+        <input type="text" id="new-name-${cat.id}"  placeholder="Item name" />
+        <input type="text" id="new-note-${cat.id}"  placeholder="Description" class="note-col" />
+        <input type="text" id="new-price-${cat.id}" placeholder="$0.00" style="text-align:right;" />
+        <button class="btn-add-item" onclick="addItem('${cat.id}')">+ Add</button>
+      </div>`;
+
+    wrap.appendChild(block);
+
+    // Render existing items
+    const itemsList = block.querySelector(`#items-${cat.id}`);
+    cat.items.forEach(item => {
+      itemsList.appendChild(buildItemRow(cat.id, item));
+    });
+  });
+}
+
+function buildItemRow(catId, item) {
+  const row = document.createElement('div');
+  row.className = 'admin-item-row';
+  row.dataset.itemId = item.id;
+  row.innerHTML = `
+    <input type="text" value="${escHtml(item.name)}" placeholder="Name"
+      oninput="updateItemField('${catId}','${item.id}','name',this.value)" />
+    <input type="text" value="${escHtml(item.note)}" placeholder="Description" class="note-input note-col"
+      oninput="updateItemField('${catId}','${item.id}','note',this.value)" />
+    <input type="text" value="${escHtml(item.price)}" placeholder="$0" class="price-input"
+      oninput="updateItemField('${catId}','${item.id}','price',this.value)" />
+    <button class="btn-del-item" onclick="deleteItem('${catId}','${item.id}')" title="Delete item">×</button>`;
+  return row;
+}
+
+/* ─────────────────────────────────────────────
+   ADMIN CRUD
+───────────────────────────────────────────── */
+function updateCatField(catId, field, value) {
+  const cat = menuData.find(c => c.id === catId);
+  if (cat) cat[field] = value;
+  markUnsaved();
+}
+
+function updateItemField(catId, itemId, field, value) {
+  const cat = menuData.find(c => c.id === catId);
+  if (!cat) return;
+  const item = cat.items.find(i => i.id === itemId);
+  if (item) item[field] = value;
+  markUnsaved();
+}
+
+function deleteItem(catId, itemId) {
+  const cat = menuData.find(c => c.id === catId);
+  if (!cat) return;
+  cat.items = cat.items.filter(i => i.id !== itemId);
+  // Remove row from DOM
+  const row = document.querySelector(`[data-item-id="${itemId}"]`);
+  if (row) row.remove();
+  markUnsaved();
+}
+
+function addItem(catId) {
+  const nameEl  = document.getElementById(`new-name-${catId}`);
+  const noteEl  = document.getElementById(`new-note-${catId}`);
+  const priceEl = document.getElementById(`new-price-${catId}`);
+  const name  = nameEl.value.trim();
+  const note  = noteEl ? noteEl.value.trim() : '';
+  const price = priceEl.value.trim();
+  if (!name) { nameEl.focus(); return; }
+  const item = { id: uid(), name, note, price: price || '$—' };
+  const cat = menuData.find(c => c.id === catId);
+  if (!cat) return;
+  cat.items.push(item);
+  // Add to DOM
+  const list = document.getElementById(`items-${catId}`);
+  list.appendChild(buildItemRow(catId, item));
+  nameEl.value = ''; if (noteEl) noteEl.value = ''; priceEl.value = '';
+  nameEl.focus();
+  markUnsaved();
+}
+
+function deleteCategory(catId) {
+  if (!confirm('Remove this entire category and all its items?')) return;
+  menuData = menuData.filter(c => c.id !== catId);
+  const block = document.querySelector(`[data-cat-id="${catId}"]`);
+  if (block) block.remove();
+  markUnsaved();
+}
+
+function addCategory() {
+  const icon  = document.getElementById('new-cat-emoji').value.trim() || '🍽️';
+  const title = document.getElementById('new-cat-name').value.trim();
+  if (!title) { document.getElementById('new-cat-name').focus(); return; }
+  const cat = { id: uid(), icon, title, items: [] };
+  menuData.push(cat);
+  document.getElementById('new-cat-emoji').value = '';
+  document.getElementById('new-cat-name').value  = '';
+  // Append to admin UI
+  const wrap = document.getElementById('admin-categories');
+  const block = document.createElement('div');
+  block.className = 'admin-category';
+  block.dataset.catId = cat.id;
+  block.innerHTML = `
+    <div class="admin-cat-header">
+      <input class="emoji-input" type="text" value="${escHtml(cat.icon)}"
+        oninput="updateCatField('${cat.id}','icon',this.value)" title="Emoji / icon" />
+      <input type="text" value="${escHtml(cat.title)}"
+        oninput="updateCatField('${cat.id}','title',this.value)" placeholder="Category name" />
+      <button class="btn-del-cat" onclick="deleteCategory('${cat.id}')">Remove Category</button>
+    </div>
+    <div class="admin-items-list" id="items-${cat.id}"></div>
+    <div class="admin-add-item">
+      <input type="text" id="new-name-${cat.id}"  placeholder="Item name" />
+      <input type="text" id="new-note-${cat.id}"  placeholder="Description" class="note-col" />
+      <input type="text" id="new-price-${cat.id}" placeholder="$0.00" style="text-align:right;" />
+      <button class="btn-add-item" onclick="addItem('${cat.id}')">+ Add</button>
+    </div>`;
+  wrap.appendChild(block);
+  markUnsaved();
+}
+
+/* ─────────────────────────────────────────────
+   SAVE → update live menu instantly
+───────────────────────────────────────────── */
+function saveMenu() {
+  renderMenu();
+  const s = document.getElementById('save-status');
+  s.textContent = '✓ Menu updated — live on site.';
+  s.className = 'save-status ok';
+  setTimeout(() => {
+    s.textContent = 'Unsaved changes will be lost on close.';
+    s.className = 'save-status';
+  }, 3500);
+}
+
+function markUnsaved() {
+  const s = document.getElementById('save-status');
+  if (s.className !== 'save-status ok') {
+    s.textContent = 'You have unsaved changes.';
+    s.className = 'save-status';
+    s.style.color = 'rgba(226,201,126,0.7)';
+  }
+}
+
+/* ─────────────────────────────────────────────
+   ADMIN AUTH
+───────────────────────────────────────────── */
+const ADMIN_PASSWORD = 'delices2025'; // ← change this
+
+function openLogin() {
+  document.getElementById('admin-login').classList.add('open');
+  document.getElementById('admin-pw-input').value = '';
+  document.getElementById('login-error').textContent = '';
+  setTimeout(() => document.getElementById('admin-pw-input').focus(), 100);
+}
+
+function closeLogin() {
+  document.getElementById('admin-login').classList.remove('open');
+}
+
+function attemptLogin() {
+  const pw = document.getElementById('admin-pw-input').value;
+  if (pw === ADMIN_PASSWORD) {
+    closeLogin();
+    openAdmin();
+  } else {
+    document.getElementById('login-error').textContent = 'Incorrect password. Try again.';
+    document.getElementById('admin-pw-input').value = '';
+    document.getElementById('admin-pw-input').focus();
+  }
+}
+
+document.getElementById('admin-pw-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') attemptLogin();
+});
+
+/* ─────────────────────────────────────────────
+   ADMIN OPEN / CLOSE
+───────────────────────────────────────────── */
+function openAdmin() {
+  renderAdmin();
+  document.getElementById('admin-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeAdmin() {
+  document.getElementById('admin-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* ─────────────────────────────────────────────
+   HIDDEN TRIGGER — triple-click footer logo
+───────────────────────────────────────────── */
+let clickCount = 0, clickTimer;
+document.getElementById('admin-trigger').addEventListener('click', () => {
+  clickCount++;
+  clearTimeout(clickTimer);
+  clickTimer = setTimeout(() => { clickCount = 0; }, 600);
+  if (clickCount >= 3) {
+    clickCount = 0;
+    openLogin();
+  }
+});
+
+/* ─────────────────────────────────────────────
+   SCROLL REVEAL
+───────────────────────────────────────────── */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(r => observer.observe(r));
+
+/* ─────────────────────────────────────────────
+   INIT
+───────────────────────────────────────────── */
+renderMenu();
+</script>
+</body>
+</html>
